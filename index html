@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMC Futures Scanner - Auto Trading System</title>
+    <style>
+        /* ===== CSS (Inline) ===== */
+
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #0d1117;
+            color: #e6edf3;
+        }
+        header {
+            background: #161b22;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #58a6ff;
+        }
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+        .nav-menu li a {
+            color: #e6edf3;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        section {
+            padding: 40px 20px;
+        }
+        .dashboard-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .card {
+            background: #161b22;
+            padding: 20px;
+            border-radius: 10px;
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        table, th, td {
+            border: 1px solid #30363d;
+        }
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+        footer {
+            background: #161b22;
+            color: #8b949e;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+        button {
+            background: #238636;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #2ea043;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">SMC Futures Scanner</div>
+    <ul class="nav-menu">
+        <li><a href="#dashboard">Dashboard</a></li>
+        <li><a href="#scanner">Scanner</a></li>
+        <li><a href="#signals">Signals</a></li>
+        <li><a href="#settings">Settings</a></li>
+    </ul>
+</header>
+
+<section id="dashboard">
+    <h2>📊 Trading Dashboard</h2>
+    <div class="dashboard-container">
+        <div class="card">
+            <h3>Total Profit</h3>
+            <p id="total-profit">$0.00</p>
+        </div>
+        <div class="card">
+            <h3>Open Trades</h3>
+            <p id="open-trades">0</p>
+        </div>
+        <div class="card">
+            <h3>Winning Rate</h3>
+            <p id="winrate">0%</p>
+        </div>
+    </div>
+</section>
+
+<section id="scanner">
+    <h2>🔍 SMC & Indicator Scanner</h2>
+    <button id="scan-btn">Start Scanning</button>
+    <table>
+        <thead>
+            <tr>
+                <th>Coin</th>
+                <th>Trend</th>
+                <th>SMC Structure</th>
+                <th>Order Block</th>
+                <th>FVG</th>
+                <th>Signal</th>
+            </tr>
+        </thead>
+        <tbody id="scanner-results">
+            <tr>
+                <td colspan="6">Click "Start Scanning"…</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<section id="signals">
+    <h2>📈 Auto Trading Signals</h2>
+    <div id="signal-list">
+        <p>No signals available yet...</p>
+    </div>
+</section>
+
+<section id="settings">
+    <h2>⚙️ Settings</h2>
+    <label>API Key: <input id="api-key" type="text"></label><br><br>
+    <label>API Secret: <input id="api-secret" type="password"></label><br><br>
+    <label>Risk per Trade (%): <input id="risk" type="number" value="1"></label><br><br>
+    <button id="save-settings">Save</button>
+</section>
+
+<footer>
+    <p>© 2025 SMC Futures Scanner | Auto Trading System</p>
+</footer>
+
+<script>
+    // ===== JavaScript Inline =====
+    document.getElementById("scan-btn").addEventListener("click", function(){
+        const tbody = document.getElementById("scanner-results");
+        tbody.innerHTML = `
+            <tr>
+                <td>BTCUSDT</td><td>Uptrend</td><td>BOS</td><td>Valid</td><td>Yes</td><td>Buy</td>
+            </tr>
+            <tr>
+                <td>ETHUSDT</td><td>Downtrend</td><td>CHOCH</td><td>Valid</td><td>No</td><td>Sell</td>
+            </tr>
+        `;
+    });
+
+    document.getElementById("save-settings").addEventListener("click", function(){
+        alert("Settings Saved!");
+    });
+</script>
+
+</body>
+</html>
